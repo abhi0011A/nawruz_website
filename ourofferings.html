@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our Offerings — Naw-Ruz Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary:#0f172a;
+            --primary-light:#1e293b;
+            --accent:#f97316;
+            --accent-hover:#ea580c;
+            --bg:#f8fafc;
+            --card:#ffffff;
+            --text:#0f172a;
+            --text-light:#64748b;
+            --font:'Inter',sans-serif;
+            --radius:16px;
+            --shadow:0 1px 3px rgba(0,0,0,0.04),0 4px 12px rgba(0,0,0,0.04)
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+        .container{width:100%;padding:0 16px;max-width:480px;margin:0 auto}
+        @media(min-width:768px){.container{max-width:720px;padding:0 24px}}
+        @media(min-width:1024px){.container{max-width:960px;padding:0 32px}}
+        @media(min-width:1280px){.container{max-width:1100px}}
+
+        #loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .4s,visibility .4s}
+        #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-ring{width:36px;height:36px;border:3px solid #e2e8f0;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        section{padding:50px 0}
+        @media(min-width:768px){section{padding:60px 0}}
+
+        .section-header{margin-bottom:24px}
+        .section-tag{
+            display:inline-flex;align-items:center;gap:6px;
+            font-size:.68rem;font-weight:600;color:var(--accent);
+            letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px
+        }
+        .section-title{font-size:1.2rem;font-weight:700;color:var(--primary);line-height:1.2;margin-bottom:8px}
+        @media(min-width:768px){.section-title{font-size:1.5rem}}
+
+        .cour-sec{background:var(--card)}
+        .cour-sec.alt{background:var(--bg)}
+
+        .web-cour{list-style:none;display:flex;flex-direction:column;gap:10px;padding:0}
+        .course-checkbox{display:none}
+
+        .course-toggle{
+            display:flex;align-items:center;gap:10px;
+            background:var(--bg);border-radius:12px;padding:12px 14px;
+            cursor:pointer;transition:.25s;border:1px solid rgba(15,23,42,.04);
+            -webkit-tap-highlight-color:transparent
+        }
+        .course-toggle:active{background:rgba(249,115,22,.04)}
+        .course-toggle .arrow{
+            font-size:.65rem;color:var(--text-light);transition:transform .3s;margin-left:auto;flex-shrink:0
+        }
+        .course-checkbox:checked + .course-toggle .arrow{transform:rotate(90deg)}
+
+        .course-name{
+            text-decoration:none;color:var(--text);font-size:.85rem;font-weight:600;flex:1;min-width:0
+        }
+        .join-btn{
+            padding:5px 16px;border:none;background:var(--accent);color:#fff;
+            border-radius:50px;font-size:.72rem;font-weight:600;cursor:pointer;
+            transition:.3s;flex-shrink:0;text-decoration:none
+        }
+        .join-btn:active{transform:scale(.95);background:var(--accent-hover)}
+
+        .course-outcomes{
+            display:none;background:var(--card);border-radius:0 0 12px 12px;
+            padding:0 14px 14px;border:1px solid rgba(15,23,42,.04);border-top:0;
+            margin-top:-4px
+        }
+        .course-checkbox:checked ~ .course-outcomes{display:block}
+
+        .outcomes-header{font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:8px;padding-top:10px}
+        .outcomes-list{list-style:none;display:flex;flex-direction:column;gap:6px;padding:0;margin:0 0 10px}
+        .outcomes-list li{font-size:.78rem;color:var(--text-light);line-height:1.5;padding-left:16px;position:relative}
+        .outcomes-list li::before{
+            content:'\2713';position:absolute;left:0;color:var(--accent);font-weight:700;font-size:.7rem
+        }
+        .course-duration{
+            font-size:.72rem;color:var(--text-light);margin-bottom:8px;padding:8px 0 0;border-top:1px solid rgba(15,23,42,.04)
+        }
+        .close-outcomes{display:inline-block;font-size:.72rem;font-weight:600;color:var(--accent);cursor:pointer;padding:4px 0}
+        .close-outcomes:active{opacity:.6}
+
+        .empty-msg{font-size:.85rem;color:var(--text-light);padding:12px 0}
+
+        @media(min-width:768px){
+            .web-cour{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        }
+
+        .btn-primary{
+            padding:13px 28px;border:none;
+            background:linear-gradient(135deg,var(--accent),var(--accent-hover));
+            color:#fff;font-size:.85rem;font-weight:600;border-radius:50px;
+            cursor:pointer;transition:.3s;text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+            box-shadow:0 4px 16px rgba(249,115,22,.25);
+            -webkit-tap-highlight-color:transparent
+        }
+        .btn-primary:active{transform:scale(.97)}
+
+        .cta-section{background:var(--bg);padding:40px 0;text-align:center}
+        .cta-section p{font-size:.85rem;color:var(--text-light);margin-bottom:16px}
+
+        .section-tag svg{width:15px;height:15px;fill:currentColor;flex-shrink:0}
+        .btn-primary svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+
+        .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-ring"></div></div>
+
+<div id="navbar-placeholder"></div>
+
+<section class="cour-sec">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg> Launched Courses</span>
+            <h2 class="section-title">Enroll now and start learning</h2>
+        </div>
+        <ul class="web-cour" id="launchedList">
+            <li class="empty-msg">Loading courses...</li>
+        </ul>
+    </div>
+</section>
+
+<section class="cour-sec alt">
+    <div class="container">
+        <div class="section-header reveal">
+            <span class="section-tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2c3 2.5 4.5 6 4.5 9.5V16h-9v-4.5C7.5 8 9 4.5 12 2zm0 5.2a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8z"/><path d="M7.5 12 4 15.5V19l3.5-2zM16.5 12 20 15.5V19l-3.5-2zM10 17.5h4L12 22z"/></svg> Upcoming Courses</span>
+            <h2 class="section-title">Coming soon — stay tuned</h2>
+        </div>
+        <ul class="web-cour" id="upcomingList">
+            <li class="empty-msg">Loading courses...</li>
+        </ul>
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <p>Want to suggest a course or have questions? We'd love to hear from you.</p>
+        <a href="contacts.html" class="btn-primary">Contact Us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h12.2l-4.6-4.6L13 5l7 7-7 7-1.4-1.4 4.6-4.6H4z"/></svg></a>
+    </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="nav.js"></script>
+<script src="footer.js"></script>
+<script>
+const API_BASE = 'http://localhost:8080/api';
+
+// "What You'll Learn" points for the original 12 courses, keyed by title.
+// Courses added from the admin dashboard use their description instead (one point per line).
+const DEFAULT_OUTCOMES = {
+    "Certificate Course in E-Commerce": [
+        "Build and manage online stores using platforms like Shopify & WooCommerce",
+        "Understand digital payment systems (Razorpay, PayPal, Stripe)",
+        "Learn inventory management and order fulfillment",
+        "Master digital marketing for e-commerce (SEO, Google Ads, Social Media)"
+    ],
+    "Certificate Course in Digital Marketing": [
+        "Search Engine Optimization (SEO) - On-page & Off-page techniques",
+        "Search Engine Marketing (SEM) & Google Ads campaign management",
+        "Social Media Marketing (Facebook, Instagram, LinkedIn, Twitter)",
+        "Email Marketing & Marketing Automation"
+    ],
+    "Certificate Course in Accounts Executive": [
+        "Principles of Financial Accounting & Bookkeeping",
+        "GST filing and compliance",
+        "Tally ERP 9 & Tally Prime with GST",
+        "Income Tax calculation and e-filing"
+    ],
+    "Certificate Course in Procurement": [
+        "Procurement Process & Supply Chain Management",
+        "Vendor Management & Negotiation Skills",
+        "Purchase Order Management",
+        "Contract Management & Legal Compliance"
+    ],
+    "Certificate Course in Life Skills & Human Values": [
+        "Communication Skills & Interpersonal Effectiveness",
+        "Emotional Intelligence & Self-awareness",
+        "Critical Thinking & Problem Solving",
+        "Time Management & Goal Setting"
+    ],
+    "Certificate Course in Taxation": [
+        "Direct Taxes - Income Tax Act, TDS, Advance Tax",
+        "Indirect Taxes - GST (CGST, SGST, IGST, UTGST)",
+        "Tax Planning & Tax Saving Strategies",
+        "E-filing of Income Tax Returns"
+    ],
+    "Certificate Course in Import & Export": [
+        "International Trade Documentation & Procedures",
+        "Customs Clearance & Tariffs",
+        "Incoterms 2020 & International Contracts",
+        "Foreign Exchange & Payment Terms (LC, DA, DP)"
+    ],
+    "Certificate Course in Share Market": [
+        "Stock Market Basics & Terminology",
+        "Fundamental Analysis of Companies",
+        "Technical Analysis & Chart Patterns",
+        "Intraday Trading & Swing Trading Strategies"
+    ],
+    "Certificate Course in Advanced Excel": [
+        "Advanced Formulas (VLOOKUP, XLOOKUP, INDEX-MATCH)",
+        "Pivot Tables & Power Pivot for Data Analysis",
+        "Data Visualization with Charts & Conditional Formatting",
+        "What-If Analysis, Goal Seek & Solver"
+    ],
+    "Certificate Course in VBA Excel": [
+        "VBA Programming Basics & Editor Environment",
+        "Variables, Data Types & Procedures",
+        "Loops, Conditions & Error Handling",
+        "UserForms & Custom Dialog Boxes"
+    ],
+    "Certificate Course in SAP": [
+        "SAP Fundamentals & Navigation",
+        "FI (Financial Accounting) Module",
+        "CO (Controlling) Module",
+        "MM (Materials Management) Module"
+    ],
+    "Certificate Course in Power BI": [
+        "Power BI Desktop & Architecture",
+        "Data Transformation with Power Query",
+        "Data Modeling & Relationships",
+        "DAX Formulas & Measures"
+    ]
+};
+
+const GENERIC_OUTCOMES = [
+    "Comprehensive training with industry experts",
+    "Hands-on projects and real-world assignments",
+    "Certificate upon successful completion"
+];
+
+const openIds = new Set();   // remembers which course panels the visitor has open
+let lastData = '';           // used to skip re-drawing when nothing changed
+
+function esc(text) {
+    return String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function outcomesFor(course) {
+    if (DEFAULT_OUTCOMES[course.title]) return DEFAULT_OUTCOMES[course.title];
+    const lines = (course.description || '').split('\n').map(s => s.trim()).filter(Boolean);
+    return lines.length ? lines : GENERIC_OUTCOMES;
+}
+
+function courseItem(course) {
+    const checked = openIds.has(course.id) ? 'checked' : '';
+    const points = outcomesFor(course).map(p => `<li>${esc(p)}</li>`).join('');
+    return `
+        <li>
+            <input type="checkbox" id="course${course.id}" class="course-checkbox" data-cid="${course.id}" ${checked}>
+            <label for="course${course.id}" class="course-toggle">
+                <span class="course-name">${esc(course.title)}</span>
+                <a href="enquire.html?course=${encodeURIComponent(course.title)}" class="join-btn">Enquire</a>
+                <span class="arrow">&#9654;</span>
+            </label>
+            <div class="course-outcomes">
+                <div class="outcomes-header">What You'll Learn:</div>
+                <ul class="outcomes-list">${points}</ul>
+                <div class="course-duration">&#128220; Certification: Yes</div>
+                <label for="course${course.id}" class="close-outcomes">Close</label>
+            </div>
+        </li>`;
+}
+
+function render(list) {
+    const launched = list.filter(c => c.section === 'launched');
+    const upcoming = list.filter(c => c.section === 'upcoming');
+
+    document.getElementById('launchedList').innerHTML =
+        launched.map(courseItem).join('') || '<li class="empty-msg">No courses are open for enrolment yet.</li>';
+    document.getElementById('upcomingList').innerHTML =
+        upcoming.map(courseItem).join('') || '<li class="empty-msg">No upcoming courses announced yet.</li>';
+}
+
+function showUnavailable() {
+    const msg = '<li class="empty-msg">Our course list is temporarily unavailable. Please refresh the page in a moment, or <a href="enquire.html">send us an enquiry</a>.</li>';
+    document.getElementById('launchedList').innerHTML = msg;
+    document.getElementById('upcomingList').innerHTML = msg;
+}
+
+async function loadCourses() {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4000);   // give up after 4 seconds
+    try {
+        const res = await fetch(`${API_BASE}/courses`, { signal: controller.signal });
+        clearTimeout(timer);
+        if (!res.ok) throw new Error('Request failed: ' + res.status);
+        const text = await res.text();
+        if (text === lastData) return;   // nothing changed
+        lastData = text;
+        render(JSON.parse(text));
+    } catch (err) {
+        clearTimeout(timer);
+        console.error('Could not load courses:', err);
+        if (!lastData) showUnavailable();   // only replace the list if nothing was shown before
+    }
+}
+
+// Remember which panels are open, so refreshing the list does not close them
+document.addEventListener('change', e => {
+    if (e.target.classList.contains('course-checkbox')) {
+        const id = Number(e.target.dataset.cid);
+        if (e.target.checked) openIds.add(id); else openIds.delete(id);
+    }
+});
+
+window.addEventListener('load', () => {
+    setTimeout(() => document.getElementById('loader').classList.add('hidden'), 300);
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+});
+
+loadCourses();
+setInterval(loadCourses, 5000);   // check for admin changes every 5 seconds
+</script>
+
+</body>
+</html>

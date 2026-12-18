@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — Naw-Ruz Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',sans-serif;background:#f8fafc;color:#0f172a;font-size:14px}
+        header{background:#0f172a;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+        header h1{font-size:1.1rem}
+        header button{background:#f97316;color:#fff;border:none;padding:8px 16px;border-radius:50px;cursor:pointer;font-weight:600}
+        .wrap{padding:24px;max-width:1200px;margin:0 auto}
+        .login{max-width:360px;margin:80px auto;background:#fff;padding:28px;border-radius:14px;border:1px solid #e2e8f0}
+        .login h2{margin-bottom:16px;font-size:1.2rem}
+        .login input{width:100%;padding:11px;margin-bottom:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:.9rem}
+        .btn{padding:10px 18px;border:none;border-radius:50px;background:#f97316;color:#fff;font-weight:600;cursor:pointer}
+        .btn-ghost{padding:10px 18px;border:1px solid #cbd5e1;border-radius:50px;background:#fff;color:#0f172a;font-weight:600;cursor:pointer}
+        .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+        .tab{padding:8px 16px;border:1px solid #cbd5e1;background:#fff;border-radius:50px;cursor:pointer;font-weight:600;font-size:.85rem}
+        .tab.active{background:#0f172a;color:#fff;border-color:#0f172a}
+        .count{font-size:.85rem;color:#64748b;margin-bottom:10px}
+        .table-wrap{overflow-x:auto;background:#fff;border-radius:12px;border:1px solid #e2e8f0}
+        table{width:100%;border-collapse:collapse;min-width:700px}
+        th,td{padding:10px 12px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top;font-size:.85rem}
+        th{background:#f1f5f9;font-weight:600}
+        .ed{background:none;border:1px solid #86efac;color:#059669;padding:4px 10px;border-radius:50px;cursor:pointer;font-size:.75rem;margin-right:4px}
+        .mv{background:none;border:1px solid #93c5fd;color:#2563eb;padding:4px 10px;border-radius:50px;cursor:pointer;font-size:.75rem;margin-right:4px}
+        .del{background:none;border:1px solid #fca5a5;color:#dc2626;padding:4px 10px;border-radius:50px;cursor:pointer;font-size:.75rem}
+        .hidden{display:none !important}
+        .err{color:#dc2626;margin-top:10px;font-size:.85rem}
+        .panel{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-bottom:16px}
+        .panel h3{margin-bottom:10px;font-size:1rem}
+        .panel label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px;color:#475569}
+        .panel input,.panel select,.panel textarea{width:100%;padding:9px;margin-bottom:6px;border:1px solid #cbd5e1;border-radius:8px;font-family:inherit;font-size:.9rem}
+        .panel input[type=file]{padding:6px;background:#fff;width:auto}
+        .frow{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px}
+        .frow2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+        .frow3{display:grid;grid-template-columns:2fr 2fr 1fr 1fr;gap:8px}
+        .btnrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+        @media(max-width:800px){.frow{grid-template-columns:1fr 1fr}.frow2{grid-template-columns:1fr}.frow3{grid-template-columns:1fr 1fr}}
+        .msg{font-size:.85rem;color:#059669;margin-top:6px;min-height:1em}
+        .hint{font-size:.78rem;color:#64748b;margin:-4px 0 10px}
+        .sub-title{margin-top:22px;padding-top:16px;border-top:1px solid #e2e8f0}
+    </style>
+</head>
+<body>
+
+<div id="loginBox" class="login">
+    <h2>Admin Login</h2>
+    <input id="user" placeholder="Admin username">
+    <input id="pass" type="password" placeholder="Password">
+    <button class="btn" onclick="login()">Login</button>
+    <p id="loginErr" class="err"></p>
+</div>
+
+<div id="dash" class="hidden">
+    <header>
+        <h1>Naw-Ruz Admin Dashboard</h1>
+        <button onclick="logout()">Logout</button>
+    </header>
+    <div class="wrap">
+        <div class="tabs">
+            <button class="tab active" data-tab="enquiries" onclick="show('enquiries')">Course Enquiries</button>
+            <button class="tab" data-tab="courses" onclick="show('courses')">Courses</button>
+            <button class="tab" data-tab="homepage" onclick="show('homepage')">Homepage</button>
+            <button class="tab" data-tab="aboutus" onclick="show('aboutus')">About Us</button>
+            <button class="tab" data-tab="namastepage" onclick="show('namastepage')">Namaste Page</button>
+            <button class="tab" data-tab="namaste" onclick="show('namaste')">Namaste Members</button>
+            <button class="tab" data-tab="contacts" onclick="show('contacts')">Contact Messages</button>
+            <button class="tab" data-tab="volunteers" onclick="show('volunteers')">Volunteers</button>
+            <button class="tab" data-tab="donations" onclick="show('donations')">Donations</button>
+            <button class="tab" data-tab="appealpage" onclick="show('appealpage')">Appeal Page</button>
+        </div>
+
+        <!-- Course add / edit form -->
+        <div id="courseForm" class="panel hidden">
+            <h3 id="cFormTitle">Add a course</h3>
+            <div class="frow">
+                <div><label>Course title</label><input id="cTitle" placeholder="e.g. Certificate Course in Python"></div>
+                <div><label>Section</label>
+                    <select id="cSection">
+                        <option value="launched">Launched</option>
+                        <option value="upcoming">Upcoming</option>
+                    </select>
+                </div>
+                <div><label>Level</label>
+                    <select id="cLevel">
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+                    </select>
+                </div>
+                <div><label>Sort order</label><input id="cSort" type="number" value="100"></div>
+            </div>
+            <label>Badge (optional)</label>
+            <select id="cBadge" style="max-width:260px">
+                <option value="">None</option>
+                <option>Popular</option>
+                <option>New</option>
+                <option>Trending</option>
+            </select>
+            <label>Description (optional)</label>
+            <textarea id="cDesc" rows="2" placeholder="Short description shown on the homepage card"></textarea>
+            <p class="hint">Sort order: lower numbers appear first. The homepage shows the Launched courses; the Offerings page shows both sections.</p>
+            <div class="btnrow">
+                <button class="btn" id="cSaveBtn" onclick="saveCourse()">Add course</button>
+                <button class="btn-ghost hidden" id="cCancelBtn" onclick="clearCourseForm()">Cancel</button>
+            </div>
+            <p id="cMsg" class="msg"></p>
+        </div>
+
+        <!-- Homepage content form -->
+        <div id="homeForm" class="panel hidden">
+            <h3>Homepage content</h3>
+            <p class="hint">Changes appear on the homepage within about 10 seconds of saving.</p>
+
+            <label>Hero tagline</label>
+            <input id="h_hero_title" placeholder="e.g. Enlightening Lives, Inspiring Change">
+
+            <div class="frow2">
+                <div><label>Students supported (number)</label><input id="h_stats_students" placeholder="2000"></div>
+                <div><label>Communities (number)</label><input id="h_stats_communities" placeholder="15"></div>
+            </div>
+            <div class="frow2">
+                <div><label>Courses (number)</label><input id="h_stats_courses" placeholder="12"></div>
+                <div></div>
+            </div>
+
+            <label>Announcement banner (leave blank to hide)</label>
+            <textarea id="h_announcement_text" rows="2" placeholder="e.g. Admissions for the next batch are open. Enquire today!"></textarea>
+
+            <div class="btnrow"><button class="btn" onclick="saveHomepage()">Save homepage</button></div>
+            <p id="hMsg" class="msg"></p>
+        </div>
+
+        <!-- About Us panel -->
+        <div id="aboutPanel" class="panel hidden">
+            <h3>Our Mission text</h3>
+            <p class="hint">Shown under "Our Mission" on the About Us page. Leave a box blank to keep the built-in text.</p>
+            <label>Heading</label>
+            <input id="a_about_title">
+            <label>Paragraph 1</label>
+            <textarea id="a_about_p1" rows="3"></textarea>
+            <label>Paragraph 2</label>
+            <textarea id="a_about_p2" rows="3"></textarea>
+            <label>Paragraph 3</label>
+            <textarea id="a_about_p3" rows="2"></textarea>
+
+            <div class="frow2">
+                <div><label>Gallery heading</label><input id="a_gallery_title"></div>
+                <div><label>Gallery description</label><input id="a_gallery_desc"></div>
+            </div>
+            <div class="btnrow"><button class="btn" onclick="saveAbout()">Save About Us text</button></div>
+            <p id="aMsg" class="msg"></p>
+
+            <div class="sub-title">
+                <h3>Our Work in Communities photos</h3>
+                <p class="hint">Accepted: JPG, PNG, WEBP or GIF, up to 5 MB each. Lower order numbers appear first. Once at least one photo is uploaded, the website shows only the uploaded photos.</p>
+                <div class="frow3">
+                    <div><label id="gFileLabel">Image file</label><input type="file" id="g_file" accept="image/*"></div>
+                    <div><label>Caption</label><input id="g_caption" placeholder="e.g. Skill development workshop"></div>
+                    <div><label>Tag</label><input id="g_tag" placeholder="e.g. Workshop"></div>
+                    <div><label>Order</label><input id="g_sort" type="number" value="100"></div>
+                </div>
+                <div class="btnrow">
+                    <button class="btn" id="gSaveBtn" onclick="savePhoto()">Upload photo</button>
+                    <button class="btn-ghost hidden" id="gCancelBtn" onclick="cancelPhotoEdit()">Cancel edit</button>
+                </div>
+                <p id="gMsg" class="msg"></p>
+
+                <div class="table-wrap" style="margin-top:12px">
+                    <table style="min-width:600px">
+                        <thead><tr><th>Preview</th><th>Caption</th><th>Tag</th><th>Order</th><th>Action</th></tr></thead>
+                        <tbody id="gBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Namaste page editor -->
+        <div id="nsPanel" class="panel hidden">
+            <h3>Namaste Club page</h3>
+            <p class="hint">Edit any text on the Namaste page. For lists, put one item per line. Clear a box and save to restore the original text. The membership form itself is not editable here.</p>
+            <div id="nsFields"></div>
+            <div class="btnrow" style="margin-top:12px"><button class="btn" onclick="saveNamastePage()">Save Namaste page</button></div>
+            <p id="nsMsg" class="msg"></p>
+
+            <div class="sub-title">
+                <h3>Scanner (QR code) image</h3>
+                <p class="hint">Upload the membership QR code. Until one is uploaded, the page shows the scanner placeholder.</p>
+                <div class="btnrow">
+                    <input type="file" id="nsQr" accept="image/*">
+                    <button class="btn" onclick="uploadNamasteQr()">Upload QR</button>
+                </div>
+                <p id="nsQrMsg" class="msg"></p>
+            </div>
+        </div>
+        <!-- Appeal for Support page editor -->
+        <div id="apPanel" class="panel hidden">
+            <h3>Appeal for Support page</h3>
+            <p class="hint">Edit any text or number on the Appeal for Support page. Clear a box and save to restore the original text. The volunteer form itself is not editable here.</p>
+            <div id="apFields"></div>
+            <div class="btnrow" style="margin-top:12px"><button class="btn" onclick="saveAppealPage()">Save Appeal page</button></div>
+            <p id="apMsg" class="msg"></p>
+                        <div class="sub-title">
+                <h3>Impact photo</h3>
+                <p class="hint">Replaces the large photo at the top of the Appeal page. Accepted: JPG, PNG, WEBP or GIF, up to 5 MB. The previous photo is removed when you upload a new one.</p>
+                <div class="btnrow">
+                    <input type="file" id="apImg" accept="image/*">
+                    <button class="btn" onclick="uploadAppealImage()">Upload impact photo</button>
+                </div>
+                <p id="apImgMsg" class="msg"></p>
+            </div>
+        </div>
+        <p class="count" id="count"></p>
+        <div class="table-wrap" id="tableBox"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+    </div>
+</div>
+
+<script>
+const API = 'http://localhost:8080/api/admin/';
+const PUBLIC_API = 'http://localhost:8080/api/';
+const SERVER = 'http://localhost:8080';
+let authHeader = sessionStorage.getItem('adminAuth') || '';
+let current = 'enquiries';
+let coursesCache = [];
+let photoCache = [];
+let editingId = null;
+let editingPhotoId = null;
+
+const COLUMNS = {
+    enquiries: [['createdAt','Date'],['applicantType','Applying As'],['organizationName','Organization'],['name','Name'],['age','Age'],['email','Email'],['phone','Phone'],['course','Course'],['college','College'],['message','Message']],
+    courses:   [['section','Section'],['title','Course Title'],['level','Level'],['badge','Badge'],['sortOrder','Order'],['description','Description']],
+    namaste:   [['createdAt','Date'],['fullName','Name'],['email','Email'],['phone','Phone'],['city','City'],['profession','Profession'],['availability','Availability'],['interests','Areas of Interest'],['message','Message']],
+    contacts:  [['createdAt','Date'],['firstName','First Name'],['lastName','Last Name'],['email','Email'],['phone','Phone'],['subject','Subject'],['message','Message']],
+    volunteers:[['createdAt','Date'],['fullName','Name'],['email','Email'],['phone','Phone'],['area','Area'],['motivation','Motivation']],
+    donations: [['createdAt','Date'],['fullname','Name'],['amount','Amount (₹)'],['email','Email'],['phone','Phone'],['pan','PAN'],['city','City'],['state','State'],['pincode','Pincode'],['paymentMethod','Payment'],['address','Address']]
+};
+
+const APPLICANT_LABELS = {
+    individual: 'Individual',
+    company: 'Company / Firm',
+    organization: 'Organization / NGO',
+    institution: 'School / College / Institution',
+    government: 'Government Department',
+    other: 'Other'
+};
+const SECTION_LABELS = { launched: 'Launched', upcoming: 'Upcoming' };
+
+// Content keys (must match SiteContentController) and the input element each one uses
+const HOME_KEYS = [
+    ['hero.title', 'h_hero_title'],
+    ['stats.students', 'h_stats_students'],
+    ['stats.communities', 'h_stats_communities'],
+    ['stats.courses', 'h_stats_courses'],
+    ['announcement.text', 'h_announcement_text']
+];
+const ABOUT_KEYS = [
+    ['about.title', 'a_about_title'],
+    ['about.p1', 'a_about_p1'],
+    ['about.p2', 'a_about_p2'],
+    ['about.p3', 'a_about_p3'],
+    ['about.gallery.title', 'a_gallery_title'],
+    ['about.gallery.desc', 'a_gallery_desc']
+];
+
+const $ = id => document.getElementById(id);
+
+function esc(v) {
+    return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function fmtDate(v) {
+    return v ? new Date(v).toLocaleString('en-IN') : '';
+}
+
+function cell(key, row) {
+    if (key === 'createdAt') return fmtDate(row[key]);
+    if (key === 'applicantType') return esc(APPLICANT_LABELS[row[key]] || row[key] || '');
+    if (key === 'section') return esc(SECTION_LABELS[row[key]] || row[key] || '');
+    return esc(row[key]);
+}
+
+function actions(tab, row) {
+    let html = '';
+    if (tab === 'courses') {
+        const other = row.section === 'launched' ? 'upcoming' : 'launched';
+        const label = row.section === 'launched' ? 'Move to Upcoming' : 'Move to Launched';
+        html += `<button class="ed" onclick="editCourse(${row.id})">Edit</button>`;
+        html += `<button class="mv" onclick="moveCourse(${row.id}, '${other}')">${label}</button>`;
+    }
+    html += `<button class="del" onclick="remove('${tab}', ${row.id})">Delete</button>`;
+    return html;
+}
+
+async function apiGet(path) {
+    const res = await fetch(API + path, { headers: { Authorization: authHeader } });
+    if (res.status === 401) throw new Error('UNAUTH');
+    if (!res.ok) throw new Error('Request failed: ' + res.status);
+    return res.json();
+}
+
+async function login() {
+    authHeader = 'Basic ' + btoa($('user').value + ':' + $('pass').value);
+    try {
+        await apiGet('enquiries');
+        sessionStorage.setItem('adminAuth', authHeader);
+        $('loginBox').classList.add('hidden');
+        $('dash').classList.remove('hidden');
+        load(current);
+    } catch (e) {
+        $('loginErr').textContent = 'Wrong admin username or password.';
+    }
+}
+
+function logout() {
+    sessionStorage.removeItem('adminAuth');
+    authHeader = '';
+    location.reload();
+}
+
+function show(tab) {
+
+}
+
+async function load(tab) {
+    const head = $('head');
+    const body = $('body');
+    const count = $('count');
+    const cols = COLUMNS[tab];
+
+    head.innerHTML = '<tr>' + cols.map(c => `<th>${c[1]}</th>`).join('') + '<th>Action</th></tr>';
+    body.innerHTML = '';
+
+    try {
+        const list = await apiGet(tab);
+        if (tab === 'courses') coursesCache = list;
+        body.innerHTML = list.map(row =>
+            '<tr>' + cols.map(([key]) => `<td>${cell(key, row)}</td>`).join('') +
+            `<td>${actions(tab, row)}</td></tr>`
+        ).join('') || `<tr><td colspan="${cols.length + 1}">No entries yet.</td></tr>`;
+        count.textContent = list.length + ' entries';
+    } catch (e) {
+        if (e.message === 'UNAUTH') {
+            logout();
+        } else {
+            body.innerHTML = `<tr><td colspan="${cols.length + 1}">Could not load: ${esc(e.message)}</td></tr>`;
+            count.textContent = '';
+        }
+    }
+}
+
+/* ---------- Courses ---------- */
+
+function showCourseMsg(text, ok) {
+    const m = $('cMsg');
+    m.style.color = ok ? '#059669' : '#dc2626';
+    m.textContent = text;
+}
+
+function clearCourseForm() {
+    editingId = null;
+    $('cTitle').value = '';
+    $('cDesc').value = '';
+    $('cSection').value = 'launched';
+    $('cLevel').value = 'Beginner';
+    $('cBadge').value = '';
+    $('cSort').value = '100';
+    $('cFormTitle').textContent = 'Add a course';
+    $('cSaveBtn').textContent = 'Add course';
+    $('cCancelBtn').classList.add('hidden');
+    $('cMsg').textContent = '';
+}
+
+function editCourse(id) {
+    const c = coursesCache.find(x => x.id === id);
+    if (!c) return;
+    editingId = id;
+    $('cTitle').value = c.title || '';
+    $('cDesc').value = c.description || '';
+    $('cSection').value = c.section || 'launched';
+    $('cLevel').value = c.level || 'Beginner';
+    $('cBadge').value = c.badge || '';
+    $('cSort').value = c.sortOrder ?? 100;
+    $('cFormTitle').textContent = 'Edit course';
+    $('cSaveBtn').textContent = 'Save changes';
+    $('cCancelBtn').classList.remove('hidden');
+    $('cMsg').textContent = '';
+    $('courseForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+async function saveCourse() {
+    const body = {
+        title: $('cTitle').value.trim(),
+        description: $('cDesc').value.trim(),
+        section: $('cSection').value,
+        level: $('cLevel').value,
+        badge: $('cBadge').value,
+        sortOrder: parseInt($('cSort').value, 10) || 100
+    };
+    if (!body.title) {
+        showCourseMsg('Please enter a course title.', false);
+        return;
+    }
+
+    const url = editingId ? API + 'courses/' + editingId : API + 'courses';
+    const res = await fetch(url, {
+        method: editingId ? 'PUT' : 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+        body: JSON.stringify(body)
+    });
+
+    if (!res.ok) {
+        showCourseMsg('Could not save course: ' + res.status, false);
+        return;
+    }
+    const wasEditing = editingId !== null;
+    clearCourseForm();
+    showCourseMsg(wasEditing ? 'Course updated.' : 'Course added.', true);
+    load('courses');
+}
+
+async function moveCourse(id, newSection) {
+    const c = coursesCache.find(x => x.id === id);
+    if (!c) return;
+    const res = await fetch(API + 'courses/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+        body: JSON.stringify({
+            title: c.title,
+            description: c.description,
+            section: newSection,
+            level: c.level,
+            badge: c.badge,
+            sortOrder: c.sortOrder
+        })
+    });
+    if (!res.ok) alert('Could not move course: ' + res.status);
+    load('courses');
+}
+
+/* ---------- Shared save helper for content keys ---------- */
+
+async function saveContentKeys(pairs, msgEl) {
+    msgEl.style.color = '#64748b';
+    msgEl.textContent = 'Saving...';
+    try {
+        const results = await Promise.all(pairs.map(([key, inputId]) =>
+            fetch(API + 'content/' + key, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+                body: JSON.stringify({ value: $(inputId).value })
+            })
+        ));
+        const failed = results.filter(r => !r.ok).length;
+        msgEl.style.color = failed ? '#dc2626' : '#059669';
+        msgEl.textContent = failed
+            ? failed + ' item(s) could not be saved. Check the server or log in again.'
+            : 'Saved. The website updates within about 10 seconds.';
+    } catch (e) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'Could not save: ' + e.message;
+    }
+}
+
+async function loadContentInto(pairs, msgEl) {
+    msgEl.textContent = '';
+    try {
+        const res = await fetch(PUBLIC_API + 'content');
+        if (!res.ok) throw new Error('Request failed: ' + res.status);
+        const c = await res.json();
+        pairs.forEach(([key, inputId]) => { $(inputId).value = c[key] ?? ''; });
+    } catch (e) {
+        msgEl.style.color = '#dc2626';
+        msgEl.textContent = 'Could not load content: ' + e.message;
+    }
+}
+
+/* ---------- Homepage ---------- */
+
+function loadHomepage() {
+    loadContentInto(HOME_KEYS, $('hMsg'));
+}
+
+function saveHomepage() {
+    saveContentKeys(HOME_KEYS, $('hMsg'));
+}
+
+/* ---------- About Us ---------- */
+
+function loadAbout() {
+    loadContentInto(ABOUT_KEYS, $('aMsg'));
+    loadPhotos();
+}
+
+function saveAbout() {
+    saveContentKeys(ABOUT_KEYS, $('aMsg'));
+}
+
+async function loadPhotos() {
+    const body = $('gBody');
+    body.innerHTML = '<tr><td colspan="5">Loading...</td></tr>';
+    try {
+        const res = await fetch(PUBLIC_API + 'gallery');
+        if (!res.ok) throw new Error('Request failed: ' + res.status);
+        const list = await res.json();
+        photoCache = list;
+        body.innerHTML = list.map(p => `
+            <tr>
+                <td><img src="${SERVER}/uploads/${encodeURIComponent(p.fileName)}" style="height:50px;border-radius:6px"></td>
+                <td>${esc(p.caption)}</td>
+                <td>${esc(p.tag)}</td>
+                <td>${esc(p.sortOrder)}</td>
+                <td>
+                    <button class="ed" onclick="editPhoto(${p.id})">Edit</button>
+                    <button class="del" onclick="deletePhoto(${p.id})">Delete</button>
+                </td>
+            </tr>`).join('') || '<tr><td colspan="5">No photos uploaded yet. The website shows its built-in photos.</td></tr>';
+    } catch (e) {
+        body.innerHTML = `<tr><td colspan="5">Could not load photos: ${esc(e.message)}</td></tr>`;
+    }
+}
+
+function showPhotoMsg(text, ok) {
+    const m = $('gMsg');
+    m.style.color = ok ? '#059669' : '#dc2626';
+    m.textContent = text;
+}
+
+function resetPhotoForm() {
+    editingPhotoId = null;
+    $('g_file').value = '';
+    $('g_file').disabled = false;
+    $('g_caption').value = '';
+    $('g_tag').value = '';
+    $('g_sort').value = '100';
+    $('gSaveBtn').textContent = 'Upload photo';
+    $('gCancelBtn').classList.add('hidden');
+    $('gFileLabel').textContent = 'Image file';
+}
+
+function cancelPhotoEdit() {
+    resetPhotoForm();
+    $('gMsg').textContent = '';
+}
+
+function editPhoto(id) {
+    const p = photoCache.find(x => x.id === id);
+    if (!p) return;
+    editingPhotoId = id;
+    $('g_caption').value = p.caption || '';
+    $('g_tag').value = p.tag || '';
+    $('g_sort').value = p.sortOrder ?? 100;
+    $('g_file').value = '';
+    $('g_file').disabled = true;
+    $('gFileLabel').textContent = 'Image file (to change the picture, delete this photo and upload a new one)';
+    $('gSaveBtn').textContent = 'Save photo changes';
+    $('gCancelBtn').classList.remove('hidden');
+    $('gMsg').textContent = '';
+}
+
+async function savePhoto() {
+    const caption = $('g_caption').value.trim();
+    const tag = $('g_tag').value.trim();
+    const sortOrder = parseInt($('g_sort').value, 10) || 100;
+
+    if (editingPhotoId) {
+        const res = await fetch(API + 'gallery/' + editingPhotoId, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+            body: JSON.stringify({ caption, tag, sortOrder })
+        });
+        if (!res.ok) {
+            showPhotoMsg('Could not save changes: ' + res.status, false);
+            return;
+        }
+        resetPhotoForm();
+        showPhotoMsg('Photo updated.', true);
+        loadPhotos();
+        return;
+    }
+
+    const file = $('g_file').files[0];
+    if (!file) {
+        showPhotoMsg('Please choose an image file.', false);
+        return;
+    }
+
+    const form = new FormData();
+    form.append('file', file);
+    form.append('caption', caption);
+    form.append('tag', tag);
+    form.append('sortOrder', sortOrder);
+
+    showPhotoMsg('Uploading...', true);
+    const res = await fetch(API + 'gallery', {
+        method: 'POST',
+        headers: { Authorization: authHeader },
+        body: form
+    });
+
+    if (!res.ok) {
+        let reason = res.status;
+        try { reason = (await res.json()).error || res.status; } catch (e) {}
+        showPhotoMsg('Upload failed: ' + reason, false);
+        return;
+    }
+    resetPhotoForm();
+    showPhotoMsg('Photo uploaded. It appears on the About Us page within about 10 seconds.', true);
+    loadPhotos();
+}
+
+async function deletePhoto(id) {
+    if (!confirm('Delete this photo from the website?')) return;
+    const res = await fetch(API + 'gallery/' + id, {
+        method: 'DELETE',
+        headers: { Authorization: authHeader }
+    });
+    if (!res.ok) showPhotoMsg('Could not delete: ' + res.status, false);
+    else showPhotoMsg('Photo deleted.', true);
+    loadPhotos();
+}
+
+/* ---------- Namaste page editor ---------- */
+
+// Builds one editor box per data-edit block in namaste.html.
+// Current saved text is shown if there is one; otherwise the original text from the page.
+async function loadNamastePage() {
+    
+}
+function show(tab) {
+    current = tab;
+    document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+
+    const special = ['homepage', 'aboutus', 'namastepage', 'appealpage'].includes(tab);
+    $('homeForm').classList.toggle('hidden', tab !== 'homepage');
+    $('aboutPanel').classList.toggle('hidden', tab !== 'aboutus');
+    $('nsPanel').classList.toggle('hidden', tab !== 'namastepage');
+    $('apPanel').classList.toggle('hidden', tab !== 'appealpage');
+    $('courseForm').classList.toggle('hidden', tab !== 'courses');
+    $('tableBox').classList.toggle('hidden', special);
+    $('count').classList.toggle('hidden', special);
+
+    if (tab !== 'courses') clearCourseForm();
+
+    if (tab === 'homepage') loadHomepage();
+    else if (tab === 'aboutus') loadAbout();
+    else if (tab === 'namastepage') loadNamastePage();
+    else if (tab === 'appealpage') loadAppealPage();
+    else load(tab);
+}
+
+/* ---------- Page text editors (Namaste and Appeal pages) ---------- */
+
+// Builds one editor box per data-edit block in the given page file.
+// Shows the saved text if there is one, otherwise the original text from the page.
+async function loadPageEditor(file, boxId, msgId) {
+    const box = $(boxId);
+    box.textContent = 'Loading...';
+    $(msgId).textContent = '';
+    try {
+        const [pageRes, contentRes] = await Promise.all([
+            fetch(file),
+            fetch(PUBLIC_API + 'content')
+        ]);
+        if (!pageRes.ok) throw new Error('could not read ' + file + ' (status ' + pageRes.status + ')');
+        if (!contentRes.ok) throw new Error('could not read saved content (status ' + contentRes.status + ')');
+        const saved = await contentRes.json();
+        const doc = new DOMParser().parseFromString(await pageRes.text(), 'text/html');
+
+        box.innerHTML = '';
+        doc.querySelectorAll('[data-edit]').forEach(el => {
+            const key = el.dataset.edit;
+            const original = (el.tagName === 'UL' || el.tagName === 'OL')
+                ? Array.from(el.querySelectorAll('li')).map(li => li.textContent.trim()).join('\n')
+                : el.textContent.trim();
+            const value = (saved[key] && saved[key].trim()) ? saved[key] : original;
+
+            const label = document.createElement('label');
+            label.textContent = key;
+
+            const ta = document.createElement('textarea');
+            ta.dataset.key = key;
+            ta.dataset.original = value;
+            ta.value = value;
+            const lines = Math.ceil(value.length / 90) + value.split('\n').length - 1;
+            ta.rows = Math.min(10, Math.max(1, lines));
+
+            box.appendChild(label);
+            box.appendChild(ta);
+        });
+    } catch (e) {
+        box.textContent = 'Could not load the editor: ' + e.message;
+    }
+}
+
+async function savePageEditor(boxId, msgId) {
+    const m = $(msgId);
+    const areas = [...$(boxId).querySelectorAll('textarea')];
+    areas.forEach(t => { t.value = t.value.trim(); });
+    const changed = areas.filter(t => t.value !== t.dataset.original);
+
+    if (!changed.length) {
+        m.style.color = '#64748b';
+        m.textContent = 'No changes to save.';
+        return;
+    }
+
+    m.style.color = '#64748b';
+    m.textContent = 'Saving ' + changed.length + ' change(s)...';
+
+    const results = await Promise.all(changed.map(t =>
+        fetch(API + 'content/' + t.dataset.key, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+            body: JSON.stringify({ value: t.value })
+        }).then(r => {
+            if (r.ok) t.dataset.original = t.value;
+            return r.ok;
+        }).catch(() => false)
+    ));
+
+    const failed = results.filter(ok => !ok).length;
+    m.style.color = failed ? '#dc2626' : '#059669';
+    m.textContent = failed
+        ? failed + ' change(s) could not be saved. Check the server or log in again.'
+        : 'Saved. The page updates within about 10 seconds.';
+}
+
+function loadNamastePage() { loadPageEditor('namaste.html', 'nsFields', 'nsMsg'); }
+function saveNamastePage() { savePageEditor('nsFields', 'nsMsg'); }
+function loadAppealPage()  { loadPageEditor('appelforsupport.html', 'apFields', 'apMsg'); }
+function saveAppealPage()  { savePageEditor('apFields', 'apMsg'); }
+async function uploadAppealImage() {
+    const file = $('apImg').files[0];
+    const m = $('apImgMsg');
+    if (!file) {
+        m.style.color = '#dc2626';
+        m.textContent = 'Choose an image first.';
+        return;
+    }
+    const form = new FormData();
+    form.append('file', file);
+
+    m.style.color = '#64748b';
+    m.textContent = 'Uploading...';
+    const res = await fetch(API + 'appeal-page/image', {
+        method: 'POST',
+        headers: { Authorization: authHeader },
+        body: form
+    });
+    if (!res.ok) {
+        let reason = res.status;
+        try { reason = (await res.json()).error || res.status; } catch (e) {}
+        m.style.color = '#dc2626';
+        m.textContent = 'Upload failed: ' + reason;
+        return;
+    }
+    $('apImg').value = '';
+    m.style.color = '#059669';
+    m.textContent = 'Photo uploaded. It appears on the Appeal page within about 10 seconds.';
+}
+async function saveNamastePage() {
+    const m = $('nsMsg');
+    const areas = [...$('nsFields').querySelectorAll('textarea')];
+    areas.forEach(t => { t.value = t.value.trim(); });
+    const changed = areas.filter(t => t.value !== t.dataset.original);
+
+    if (!changed.length) {
+        m.style.color = '#64748b';
+        m.textContent = 'No changes to save.';
+        return;
+    }
+
+    m.style.color = '#64748b';
+    m.textContent = 'Saving ' + changed.length + ' change(s)...';
+
+    const results = await Promise.all(changed.map(t =>
+        fetch(API + 'content/' + t.dataset.key, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json', Authorization: authHeader },
+            body: JSON.stringify({ value: t.value })
+        }).then(r => {
+            if (r.ok) t.dataset.original = t.value;
+            return r.ok;
+        }).catch(() => false)
+    ));
+
+    const failed = results.filter(ok => !ok).length;
+    m.style.color = failed ? '#dc2626' : '#059669';
+    m.textContent = failed
+        ? failed + ' change(s) could not be saved. Check the server or log in again.'
+        : 'Saved. The Namaste page updates within about 10 seconds.';
+}
+
+async function uploadNamasteQr() {
+    const file = $('nsQr').files[0];
+    const m = $('nsQrMsg');
+    if (!file) {
+        m.style.color = '#dc2626';
+        m.textContent = 'Choose an image first.';
+        return;
+    }
+    const form = new FormData();
+    form.append('file', file);
+
+    m.style.color = '#64748b';
+    m.textContent = 'Uploading...';
+    const res = await fetch(API + 'namaste-page/qr', {
+        method: 'POST',
+        headers: { Authorization: authHeader },
+        body: form
+    });
+    if (!res.ok) {
+        m.style.color = '#dc2626';
+        m.textContent = 'Upload failed: ' + res.status;
+        return;
+    }
+    $('nsQr').value = '';
+    m.style.color = '#059669';
+    m.textContent = 'QR code uploaded. It appears on the Namaste page within about 10 seconds.';
+}
+
+/* ---------- Generic delete (enquiries, namaste, contacts, volunteers, donations) ---------- */
+
+async function remove(tab, id) {
+    if (!confirm('Delete this entry?')) return;
+    await fetch(API + tab + '/' + id, { method: 'DELETE', headers: { Authorization: authHeader } });
+    load(tab);
+}
+
+/* ---------- Auto-open ---------- */
+
+if (authHeader) {
+    $('loginBox').classList.add('hidden');
+    $('dash').classList.remove('hidden');
+    load(current);
+}
+</script>
+</body>
+</html>

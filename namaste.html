@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namaste Club — Naw-Ruz Foundation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        :root{
+            --primary:#0f172a;
+            --accent:#f97316;
+            --accent-hover:#ea580c;
+            --accent-soft:#fff7ed;
+            --bg:#f8fafc;
+            --card:#ffffff;
+            --border:#e2e8f0;
+            --text:#0f172a;
+            --text-mid:#334155;
+            --text-light:#64748b;
+            --gold:#f59e0b;
+            --font:'Inter',sans-serif;
+            --radius:18px;
+            --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06)
+        }
+        html{scroll-behavior:smooth}
+        body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.7}
+
+        .container{width:100%;padding:0 16px;max-width:480px;margin:0 auto}
+        @media(min-width:768px){.container{max-width:800px;padding:0 24px}}
+        @media(min-width:1024px){.container{max-width:920px;padding:0 32px}}
+
+        #loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .4s,visibility .4s}
+        #loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+        .loader-ring{width:36px;height:36px;border:3px solid #e2e8f0;border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+
+        /* ─── HERO ─── */
+        .hero{
+            background:linear-gradient(135deg,#0f172a 0%,#1e3a5f 60%,#7c2d12 100%);
+            color:#fff;padding:68px 0 76px;text-align:center;position:relative;overflow:hidden
+        }
+        .hero::before{
+            content:"";position:absolute;inset:0;
+            background:radial-gradient(500px 300px at 80% 0%,rgba(249,115,22,.25),transparent 60%);
+            pointer-events:none
+        }
+        .hero .container{position:relative}
+        .hero .emblem{width:84px;height:84px;margin:0 auto 18px;display:block}
+        .hero .eyebrow{
+            display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+            color:#fdba74;margin-bottom:14px;padding:6px 14px;border:1px solid rgba(253,186,116,.35);border-radius:50px
+        }
+        .hero h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800;letter-spacing:-1px;line-height:1.1;margin-bottom:12px}
+        .hero .org{font-size:.92rem;color:#cbd5e1;margin-bottom:22px;letter-spacing:.3px}
+        .hero .tagline{font-size:1.05rem;font-weight:600;color:#fde68a;margin-bottom:18px}
+        .hero .lead{font-size:.95rem;color:#e2e8f0;max-width:620px;margin:0 auto 28px}
+        .hero .hero-quote{
+            display:inline-block;font-size:1rem;font-weight:700;color:#fff;
+            padding:12px 22px;border-radius:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2)
+        }
+
+        .btn{
+            display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:50px;
+            background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#fff;
+            font-size:.92rem;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(249,115,22,.3);
+            transition:transform .2s;border:none;cursor:pointer
+        }
+        .btn:hover{transform:translateY(-2px)}
+
+        /* ─── SECTIONS ─── */
+        section{padding:56px 0}
+        @media(min-width:768px){section{padding:72px 0}}
+
+        .card{
+            position:relative;background:var(--card);border-radius:var(--radius);
+            padding:30px 24px;margin-bottom:24px;
+            border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden
+        }
+        .card::before{
+            content:"";position:absolute;left:0;top:0;right:0;height:4px;
+            background:linear-gradient(90deg,var(--accent),var(--gold))
+        }
+        @media(min-width:768px){.card{padding:40px 44px}}
+
+        .card-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:22px}
+        .num{
+            flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;
+            width:48px;height:48px;border-radius:14px;
+            background:linear-gradient(135deg,#fff7ed,#ffedd5);color:var(--accent);
+            font-weight:800;font-size:1rem;border:1px solid #fed7aa
+        }
+        h2.sec-title{font-size:1.4rem;font-weight:800;letter-spacing:-.3px;color:var(--primary);line-height:1.25;padding-top:4px}
+        @media(min-width:768px){h2.sec-title{font-size:1.6rem}}
+        h3.sub{font-size:1.05rem;font-weight:700;color:var(--primary);margin:24px 0 12px}
+
+        p{font-size:.94rem;color:var(--text-mid);margin-bottom:14px}
+        p.hl{font-weight:600;color:var(--primary)}
+
+        /* Callout box */
+        .highlight{
+            background:linear-gradient(135deg,#fff7ed,#fffbeb);
+            border:1px solid #fed7aa;border-left:5px solid var(--gold);
+            border-radius:14px;padding:18px 22px;margin:22px 0
+        }
+        .highlight p{margin:0;color:#7c2d12;font-weight:600;font-size:.97rem}
+
+        /* Bulleted list as tiles */
+        ul.list{list-style:none;display:grid;gap:10px;margin:12px 0 18px}
+        @media(min-width:640px){ul.list{grid-template-columns:1fr 1fr}}
+        ul.list li{
+            position:relative;padding:12px 14px 12px 44px;background:var(--bg);
+            border:1px solid var(--border);border-radius:12px;
+            font-size:.9rem;color:var(--text-mid);line-height:1.5
+        }
+        ul.list li::before{
+            content:"\2713";position:absolute;left:12px;top:50%;transform:translateY(-50%);
+            width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;
+            font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center
+        }
+
+        /* Numbered list as tiles (impact section) */
+        ol.list-num{list-style:none;counter-reset:n;display:grid;gap:12px;margin:14px 0 20px}
+        @media(min-width:640px){ol.list-num{grid-template-columns:1fr 1fr}}
+        ol.list-num li{
+            counter-increment:n;position:relative;padding:16px 16px 16px 58px;
+            background:var(--bg);border:1px solid var(--border);border-radius:12px;
+            font-size:.9rem;color:var(--text-mid);line-height:1.5
+        }
+        ol.list-num li::before{
+            content:counter(n);position:absolute;left:14px;top:50%;transform:translateY(-50%);
+            width:30px;height:30px;border-radius:9px;background:var(--primary);color:#fff;
+            font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center
+        }
+
+        /* Panels (sub-groups) */
+        .grid-2{display:grid;gap:16px;margin-top:16px}
+        @media(min-width:768px){.grid-2{grid-template-columns:1fr 1fr}}
+        .panel{
+            background:var(--card);border:1px solid var(--border);border-radius:16px;
+            padding:20px 20px 16px;box-shadow:0 1px 2px rgba(15,23,42,.03)
+        }
+        .panel h4{
+            font-size:.95rem;font-weight:700;color:var(--primary);
+            padding-bottom:12px;margin-bottom:14px;border-bottom:2px solid var(--accent-soft);
+            display:flex;align-items:center;gap:10px
+        }
+        .panel h4::before{
+            content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);flex-shrink:0
+        }
+        .panel ul.list{grid-template-columns:1fr;gap:8px;margin:0}
+        .panel ul.list li{padding:9px 12px 9px 36px;font-size:.85rem;background:var(--bg)}
+        .panel ul.list li::before{left:10px;width:18px;height:18px;font-size:.6rem}
+
+        /* Steps */
+        .steps{display:grid;gap:14px;margin-top:14px}
+        @media(min-width:640px){.steps{grid-template-columns:1fr 1fr}}
+        .step{
+            position:relative;background:var(--bg);border:1px solid var(--border);
+            border-radius:14px;padding:20px 18px 18px
+        }
+        .step h4{
+            font-size:.95rem;font-weight:700;color:var(--primary);margin-bottom:6px;
+            padding-left:0
+        }
+        .step p{font-size:.86rem;margin:0;color:var(--text-mid)}
+        .step::after{
+            content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;
+            background:linear-gradient(var(--accent),var(--gold))
+        }
+
+        /* Dark Anam Cara section */
+        .anam{background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;border-color:#1e293b}
+        .anam::before{background:linear-gradient(90deg,#fbbf24,#f97316)}
+        .anam .num{background:rgba(251,191,36,.12);color:#fbbf24;border-color:rgba(251,191,36,.3)}
+        .anam h2.sec-title{color:#fff}
+        .anam p{color:#e2e8f0}
+        .anam .eyebrow-label{color:#fbbf24;font-size:.7rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:6px}
+        .anam h3.sub{color:#fff}
+        .anam .highlight{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.3);border-left:5px solid #fbbf24}
+        .anam .highlight p{color:#fde68a}
+        .anam ul.list li{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);color:#e2e8f0}
+        .anam ul.list li::before{background:#fbbf24;color:#0f172a}
+        .anam .panel{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);box-shadow:none}
+        .anam .panel h4{color:#fbbf24;border-bottom-color:rgba(251,191,36,.2)}
+        .anam .panel h4::before{background:#fbbf24}
+        .anam .panel ul.list li{background:rgba(255,255,255,.04)}
+
+        /* Final banner */
+        .final{
+            background:linear-gradient(135deg,#7c2d12,#c2410c);color:#fff;text-align:center;
+            border-radius:var(--radius);padding:44px 26px;box-shadow:0 16px 40px rgba(124,45,18,.3)
+        }
+        .final h2{font-size:1.5rem;font-weight:800;margin-bottom:10px;letter-spacing:-.3px}
+        .final p{color:#ffedd5}
+        .final .quote{font-size:1rem;font-style:italic;margin:18px auto;max-width:600px;color:#fff}
+        .final .signoff{font-weight:700;color:#fff;margin-top:16px;letter-spacing:.3px}
+
+        /* ─── QR SCANNER ─── */
+        .qr{
+            width:190px;height:190px;margin:8px auto 14px;border-radius:16px;
+            border:2px dashed #cbd5e1;display:flex;align-items:center;justify-content:center;
+            color:var(--text-light);font-size:.8rem;text-align:center;padding:14px;background:#fff
+        }
+        .qr i{display:block;font-size:2.2rem;margin-bottom:8px;opacity:.5}
+
+        /* ─── CONNECT FORM ─── */
+        #connect{scroll-margin-top:84px}
+        .connect-card .sub-note{font-size:.9rem;color:var(--text-light);margin-bottom:18px}
+        .join-form{text-align:left;margin-top:20px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--bg)}
+        .jrow{display:grid;gap:14px}
+        @media(min-width:640px){.jrow{grid-template-columns:1fr 1fr}}
+        .jfield{margin-bottom:14px}
+        .jfield label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:6px}
+        .jfield label span{color:var(--accent)}
+        .jfield input,.jfield select,.jfield textarea{
+            width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;
+            font-size:.9rem;font-family:var(--font);background:#fff;outline:none;color:var(--text)
+        }
+        .jfield input:focus,.jfield select:focus,.jfield textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(249,115,22,.12)}
+        .checks{display:grid;gap:8px;grid-template-columns:1fr}
+        @media(min-width:640px){.checks{grid-template-columns:1fr 1fr}}
+        .checks label{
+            display:flex;align-items:center;gap:10px;font-size:.86rem;font-weight:500;color:var(--text);
+            margin:0;cursor:pointer;padding:10px 12px;background:#fff;border:1px solid #cbd5e1;border-radius:10px
+        }
+        .checks input{width:auto;margin:0;accent-color:var(--accent)}
+        #nmBtn{width:100%;justify-content:center;border:none;cursor:pointer;margin-top:4px}
+        #nmBtn:disabled{opacity:.6;cursor:not-allowed}
+        .nm-status{margin-top:12px;font-size:.88rem;text-align:center;min-height:1em}
+        .hidden{display:none !important}
+        .nm-success{text-align:center;padding:34px 16px;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:16px;margin-top:20px}
+        .nm-success h3{font-size:1.2rem;color:var(--primary);margin-bottom:6px}
+        .nm-success p{color:var(--text-light);margin:0}
+        .nm-check{width:62px;height:62px;border-radius:50%;margin:0 auto 14px;background:rgba(16,185,129,.15);color:#059669;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+
+        /* ─── BECOME A MEMBER: POPUP + FLOATING BUTTON ─── */
+        .join-pop{
+            position:fixed;right:16px;bottom:16px;z-index:900;
+            width:calc(100% - 32px);max-width:340px;
+            background:#fff;border:1px solid var(--border);border-radius:18px;
+            padding:22px 20px 18px;overflow:hidden;
+            box-shadow:0 20px 50px rgba(15,23,42,.28);
+            opacity:0;visibility:hidden;transform:translateY(30px);
+            transition:opacity .4s ease,transform .4s ease,visibility .4s
+        }
+        .join-pop::before{
+            content:"";position:absolute;left:0;top:0;right:0;height:4px;
+            background:linear-gradient(90deg,var(--accent),var(--gold))
+        }
+        .join-pop.show{opacity:1;visibility:visible;transform:none}
+        .join-pop h4{font-size:1rem;font-weight:800;color:var(--primary);margin-bottom:4px;padding-right:22px}
+        .join-pop p{font-size:.84rem;color:var(--text-light);margin-bottom:14px;line-height:1.5}
+        .join-pop .pop-close{
+            position:absolute;top:10px;right:12px;width:28px;height:28px;border:none;border-radius:50%;
+            background:#f1f5f9;color:var(--text-light);font-size:1.1rem;line-height:1;cursor:pointer
+        }
+        .join-pop .pop-close:hover{background:#e2e8f0}
+        .join-pop .btn,.join-fab{font-family:var(--font)}
+        .join-pop .btn{width:100%;justify-content:center;padding:12px 20px;font-size:.88rem}
+
+        .join-fab{
+            position:fixed;right:16px;bottom:16px;z-index:899;
+            display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border:none;border-radius:50px;
+            background:linear-gradient(135deg,var(--accent),var(--accent-hover));color:#fff;
+            font-size:.88rem;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(249,115,22,.4);
+            opacity:0;visibility:hidden;transform:translateY(20px);
+            transition:opacity .35s ease,transform .35s ease,visibility .35s
+        }
+        .join-fab.show{opacity:1;visibility:visible;transform:none}
+        .join-fab:hover{transform:translateY(-2px)}
+        .join-pop svg,.join-fab svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+        .reveal{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease}
+        .reveal.visible{opacity:1;transform:translateY(0)}
+    </style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-ring"></div></div>
+
+<div id="navbar-placeholder"></div>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <svg class="emblem" viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="46" fill="rgba(251,191,36,.12)" stroke="#fbbf24" stroke-width="2"/>
+            <path d="M50 22 C44 34 40 46 40 58 C40 68 44 74 50 78 C56 74 60 68 60 58 C60 46 56 34 50 22 Z" fill="#fbbf24"/>
+            <path d="M50 30 V74" stroke="#92400e" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <span class="eyebrow" data-edit="namaste.hero.eyebrow">An Initiative of Naw-Ruz Foundation</span>
+        <h1 data-edit="namaste.hero.title">NAMASTE CLUB</h1>
+        <p class="org" data-edit="namaste.hero.org">Connect. Contribute. Collaborate. Create Change.</p>
+        <p class="tagline" data-edit="namaste.hero.tagline">Welcome to Namaste Club – Where Every Individual Becomes an Instrument of Social Change!</p>
+        <p class="lead" data-edit="namaste.hero.lead">Imagine a community where every individual contributes just one day a month to make someone's life better. Imagine the collective impact when hundreds of people come together with their skills, knowledge, time, and compassion.</p>
+        <p class="hero-quote" data-edit="namaste.hero.quote">Give One Day. Make a Difference.</p>
+    </div>
+</section>
+
+<!-- 1. ABOUT -->
+<section>
+    <div class="container">
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">01</span>
+                <h2 class="sec-title" data-edit="namaste.s1.title">About Namaste Club</h2>
+            </div>
+            <p data-edit="namaste.s1.p1">Namaste Club is a community-driven social initiative of Naw-Ruz Foundation, envisioned to bring people together beyond the boundaries of age, gender, profession, background, and social status.</p>
+            <p data-edit="namaste.s1.p2">It is a platform for individuals who believe that serving society is not merely the responsibility of a few organisations or social workers, but a shared responsibility of every citizen.</p>
+            <p data-edit="namaste.s1.p3">The club invites socially conscious individuals, professionals, academicians, entrepreneurs, artists, students, homemakers, and people from all walks of life to become part of a meaningful community.</p>
+            <p data-edit="namaste.s1.p4">Its central philosophy is simple yet powerful:</p>
+            <div class="highlight"><p data-edit="namaste.s1.highlight">Give One Day. Make a Difference.</p></div>
+            <p data-edit="namaste.s1.p5">Namaste Club encourages every member to dedicate at least one day every month towards the wellbeing of the community. This contribution may be in the form of professional services, sharing knowledge, mentoring, volunteering, organising activities, or participating in social welfare initiatives.</p>
+            <p data-edit="namaste.s1.p6">We believe that when individuals contribute collectively, even a small commitment can create a significant social transformation.</p>
+        </div>
+
+        <!-- 2. VISION -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">02</span>
+                <h2 class="sec-title" data-edit="namaste.s2.title">The Vision Behind Namaste Club</h2>
+            </div>
+            <p data-edit="namaste.s2.p1">Naw-Ruz Foundation envisions a society that is inclusive, compassionate, connected, responsible, and empowered.</p>
+            <p data-edit="namaste.s2.p2">To translate this vision into action, the Foundation proposes establishing community clubs that serve as welcoming spaces for people of all genders and age groups. These clubs will function as platforms for:</p>
+            <ul class="list" data-edit="namaste.s2.list">
+                <li>Social interaction and meaningful networking.</li>
+                <li>Learning, knowledge-sharing, and skill development.</li>
+                <li>Collaboration among individuals and professionals.</li>
+                <li>Participation in social causes and community welfare.</li>
+                <li>Cultural engagement and appreciation of diversity.</li>
+                <li>Developing social responsibility and active citizenship.</li>
+            </ul>
+            <p data-edit="namaste.s2.p3">Through regular workshops, discourses, social services, awareness programmes, and community-driven initiatives, these clubs will encourage individuals to become active contributors to society.</p>
+            <div class="highlight"><p data-edit="namaste.s2.hl">Namaste Club is one such initiative – transforming this vision into a collective movement of people who care and people who act.</p></div>
+        </div>
+
+        <!-- 3. WHY -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">03</span>
+                <h2 class="sec-title" data-edit="namaste.s3.title">Why Namaste Club?</h2>
+            </div>
+            <p data-edit="namaste.s3.p1">We live in a world where people have different skills, knowledge, resources, and experiences. However, these valuable contributions often remain disconnected from the needs of society.</p>
+            <p data-edit="namaste.s3.p2">There are professionals willing to offer guidance, teachers willing to share knowledge, doctors willing to provide consultation, entrepreneurs willing to mentor young people, and individuals willing to volunteer.</p>
+            <p data-edit="namaste.s3.p3">What is often missing is a common platform that connects these willing individuals with meaningful opportunities to serve.</p>
+            <p class="hl" data-edit="namaste.s3.hl">Namaste Club aims to bridge this gap.</p>
+            <p data-edit="namaste.s3.p4">It provides an organised platform where:</p>
+            <ul class="list" data-edit="namaste.s3.list">
+                <li>Your profession becomes an opportunity to serve.</li>
+                <li>Your knowledge becomes a source of empowerment.</li>
+                <li>Your experience becomes guidance for others.</li>
+                <li>Your time becomes a valuable social contribution.</li>
+                <li>Your connections become opportunities for collaboration.</li>
+                <li>Your compassion becomes meaningful action.</li>
+            </ul>
+            <div class="highlight"><p data-edit="namaste.s3.highlight">You don't need to be a full-time social worker to serve society. You just need the willingness to contribute.</p></div>
+        </div>
+
+        <!-- 4. ANAM CARA DAY -->
+        <div class="card anam reveal">
+            <div class="card-head">
+                <span class="num">04</span>
+                <div>
+                    <span class="eyebrow-label" data-edit="namaste.s4.eyebrow">One Day Dedicated to Humanity!</span>
+                    <h2 class="sec-title" data-edit="namaste.s4.title">Our Unique Initiative: Anam Cara Day</h2>
+                </div>
+            </div>
+            <p data-edit="namaste.s4.p1">One of the most distinctive initiatives of Namaste Club is ANAM CARA DAY.</p>
+            <p data-edit="namaste.s4.p2">Anam Cara, meaning 'Soul Friend', beautifully represents the spirit of human connection, companionship, and care.</p>
+            <p data-edit="namaste.s4.p3">Anam Cara Day will be a specially designated day when members of Namaste Club and invited professionals dedicate their time, expertise, and efforts towards the wellbeing of the community. On this day, participating members will offer their services free of cost or actively volunteer in identified social welfare activities.</p>
+            <p data-edit="namaste.s4.p4">It is an opportunity for individuals to use their professional expertise, personal abilities, and valuable time for the benefit of those who need them.</p>
+
+            <h3 class="sub" data-edit="namaste.s4.sub1">What Can Happen on Anam Cara Day?</h3>
+            <p data-edit="namaste.s4.p5">Depending on the needs of the community and the expertise of participating members, activities may include:</p>
+            <div class="grid-2">
+                <div class="panel">
+                    <h4 data-edit="namaste.s4.panel1.title">Health &amp; Wellness</h4>
+                    <ul class="list" data-edit="namaste.s4.panel1.list">
+                        <li>Free health check-up camps.</li>
+                        <li>Medical consultations and health awareness sessions.</li>
+                        <li>Dental and eye check-up camps.</li>
+                        <li>Yoga, meditation, and wellness sessions.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s4.panel2.title">Education &amp; Career Development</h4>
+                    <ul class="list" data-edit="namaste.s4.panel2.list">
+                        <li>Free educational guidance for students.</li>
+                        <li>Career counselling and aptitude guidance.</li>
+                        <li>Personality development and communication workshops.</li>
+                        <li>Competitive examination guidance.</li>
+                        <li>Mentoring for students and young professionals.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s4.panel3.title">Professional &amp; Legal Support</h4>
+                    <ul class="list" data-edit="namaste.s4.panel3.list">
+                        <li>Free legal awareness and consultation camps.</li>
+                        <li>Financial literacy and tax awareness sessions.</li>
+                        <li>Entrepreneurship and business guidance.</li>
+                        <li>Career mentoring and professional counselling.</li>
+                        <li>Guidance on government schemes and public services.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s4.panel4.title">Community Welfare &amp; Social Service</h4>
+                    <ul class="list" data-edit="namaste.s4.panel4.list">
+                        <li>Cleanliness and environmental awareness drives.</li>
+                        <li>Tree plantation and environmental conservation.</li>
+                        <li>Support for elderly people and persons with disabilities.</li>
+                        <li>Volunteering at community institutions.</li>
+                        <li>Activities supporting underprivileged individuals and families.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s4.panel5.title">Arts, Culture &amp; Recreation</h4>
+                    <ul class="list" data-edit="namaste.s4.panel5.list">
+                        <li>Cultural programmes and artistic workshops.</li>
+                        <li>Music, dance, and creative activities.</li>
+                        <li>Intergenerational interaction programmes.</li>
+                        <li>Community celebrations and recreational activities.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="sub" data-edit="namaste.s4.sub2">The Spirit of Anam Cara Day</h3>
+            <p data-edit="namaste.s4.p6">Anam Cara Day is not just about providing free services. It is about building relationships, spreading kindness, sharing opportunities, and reminding ourselves that we are all connected through our common humanity.</p>
+            <p data-edit="namaste.s4.p7">Your expertise can solve a problem. Your time can bring a smile. Your presence can make someone feel valued.</p>
+            <div class="highlight"><p data-edit="namaste.s4.highlight">Let one day of your month become someone's day of hope!</p></div>
+        </div>
+
+        <!-- 5. WHAT WILL IT DO -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">05</span>
+                <h2 class="sec-title" data-edit="namaste.s5.title">What Will Namaste Club Do?</h2>
+            </div>
+            <p data-edit="namaste.s5.p1">Namaste Club will continuously identify opportunities and organise activities that encourage participation, learning, networking, and community development. Its activities will broadly include:</p>
+            <div class="grid-2">
+                <div class="panel">
+                    <h4 data-edit="namaste.s5.panel1.title">A. Knowledge &amp; Learning Initiatives</h4>
+                    <ul class="list" data-edit="namaste.s5.panel1.list">
+                        <li>Expert lectures and interactive discourses.</li>
+                        <li>Workshops on life skills and professional skills.</li>
+                        <li>Financial, digital, and legal literacy programmes.</li>
+                        <li>Educational and career guidance sessions.</li>
+                        <li>Personal development and leadership programmes.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s5.panel2.title">B. Health &amp; Wellbeing Initiatives</h4>
+                    <ul class="list" data-edit="namaste.s5.panel2.list">
+                        <li>Health awareness campaigns.</li>
+                        <li>Yoga and meditation sessions.</li>
+                        <li>Preventive healthcare programmes.</li>
+                        <li>Mental wellness awareness.</li>
+                        <li>Healthy lifestyle initiatives.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s5.panel3.title">C. Social Responsibility Initiatives</h4>
+                    <ul class="list" data-edit="namaste.s5.panel3.list">
+                        <li>Community service activities.</li>
+                        <li>Environmental protection campaigns.</li>
+                        <li>Awareness drives on important social issues.</li>
+                        <li>Volunteering opportunities.</li>
+                        <li>Support programmes for vulnerable communities.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s5.panel4.title">D. Networking &amp; Collaboration</h4>
+                    <ul class="list" data-edit="namaste.s5.panel4.list">
+                        <li>Professional networking meets.</li>
+                        <li>Interaction with eminent personalities.</li>
+                        <li>Experience-sharing sessions.</li>
+                        <li>Collaborative social projects.</li>
+                        <li>Opportunities to connect people with common interests and causes.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <h4 data-edit="namaste.s5.panel5.title">E. Culture &amp; Community Engagement</h4>
+                    <ul class="list" data-edit="namaste.s5.panel5.list">
+                        <li>Cultural gatherings and celebrations.</li>
+                        <li>Intergenerational interaction.</li>
+                        <li>Art, literature, music, and creative events.</li>
+                        <li>Community bonding activities.</li>
+                        <li>Programmes promoting harmony, diversity, and inclusivity.</li>
+                    </ul>
+                </div>
+            </div>
+            <p style="margin-top:20px" data-edit="namaste.s5.p2">The club will periodically assess community needs and design activities accordingly, ensuring that its initiatives remain relevant, meaningful, and impactful.</p>
+        </div>
+
+        <!-- 6. WHO CAN JOIN -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">06</span>
+                <h2 class="sec-title" data-edit="namaste.s6.title">Who Can Become a Member?</h2>
+            </div>
+            <p class="hl" data-edit="namaste.s6.hl">Anyone with a heart to serve is welcome!</p>
+            <p data-edit="namaste.s6.p1">Namaste Club welcomes individuals from every section of society, irrespective of age, gender, profession, educational background, or social status. Potential members include:</p>
+            <ul class="list" data-edit="namaste.s6.list">
+                <li>Doctors and healthcare professionals.</li>
+                <li>Teachers, professors, and academicians.</li>
+                <li>Lawyers and legal professionals.</li>
+                <li>Chartered accountants and financial experts.</li>
+                <li>Entrepreneurs and business professionals.</li>
+                <li>Engineers, architects, and consultants.</li>
+                <li>Artists, writers, and cultural practitioners.</li>
+                <li>Students and young professionals.</li>
+                <li>Homemakers and retired individuals.</li>
+                <li>Social workers and community volunteers.</li>
+                <li>Any individual willing to contribute towards social wellbeing.</li>
+            </ul>
+            <p data-edit="namaste.s6.p2">You may be an expert in your profession, a passionate volunteer, or simply someone who wants to make a difference. There is a place for everyone at Namaste Club.</p>
+        </div>
+
+        <!-- 7. HOW MEMBERSHIP WORKS -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">07</span>
+                <h2 class="sec-title" data-edit="namaste.s7.title">How Does Membership Work?</h2>
+            </div>
+            <p data-edit="namaste.s7.p1">Namaste Club follows a simple yet meaningful membership philosophy.</p>
+            <div class="highlight"><p data-edit="namaste.s7.highlight">Your Commitment: One Day Every Month. As a member, you are encouraged to dedicate at least one day every month towards community wellbeing. Your contribution can be flexible and based on your interests, skills, professional expertise, and availability.</p></div>
+            <div class="steps">
+                <div class="step"><h4 data-edit="namaste.s7.step1.title">Step 1 – Become a Member</h4><p data-edit="namaste.s7.step1.text">Join Namaste Club by expressing your willingness to contribute towards community development.</p></div>
+                <div class="step"><h4 data-edit="namaste.s7.step2.title">Step 2 – Share Your Strengths</h4><p data-edit="namaste.s7.step2.text">Let the club know about your profession, skills, interests, expertise, and areas where you would like to volunteer.</p></div>
+                <div class="step"><h4 data-edit="namaste.s7.step3.title">Step 3 – Identify Opportunities</h4><p data-edit="namaste.s7.step3.text">The club will identify community needs and connect members with relevant activities and initiatives.</p></div>
+                <div class="step"><h4 data-edit="namaste.s7.step4.title">Step 4 – Dedicate Your Day</h4><p data-edit="namaste.s7.step4.text">Participate in Anam Cara Day or other planned community service activities by offering your services, knowledge, or time.</p></div>
+                <div class="step"><h4 data-edit="namaste.s7.step5.title">Step 5 – Create an Impact</h4><p data-edit="namaste.s7.step5.text">Become part of a growing network of responsible citizens working together to create a better society.</p></div>
+            </div>
+        </div>
+
+        <!-- 8. WHY JOIN -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">08</span>
+                <h2 class="sec-title" data-edit="namaste.s8.title">Why Should You Join Namaste Club?</h2>
+            </div>
+            <p data-edit="namaste.s8.p1">Joining Namaste Club is not just about becoming a member of an organisation. It is about becoming part of a meaningful social movement. As a member, you will have opportunities to:</p>
+            <ul class="list" data-edit="namaste.s8.list">
+                <li>Contribute directly to community wellbeing.</li>
+                <li>Use your professional skills for a larger purpose.</li>
+                <li>Connect with like-minded individuals.</li>
+                <li>Learn from experienced professionals and experts.</li>
+                <li>Develop leadership and volunteering abilities.</li>
+                <li>Participate in meaningful social initiatives.</li>
+                <li>Expand your social and professional network.</li>
+                <li>Experience the satisfaction of making a difference.</li>
+                <li>Become an active and responsible citizen.</li>
+            </ul>
+            <div class="highlight"><p data-edit="namaste.s8.hl">Above all, you become part of a community that believes in collective action and shared responsibility.</p></div>
+        </div>
+
+        <!-- 9. PHILOSOPHY -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">09</span>
+                <h2 class="sec-title" data-edit="namaste.s9.title">Our Philosophy</h2>
+            </div>
+            <p class="hl" data-edit="namaste.s9.hl">We Believe That:</p>
+            <ul class="list" data-edit="namaste.s9.list">
+                <li>Every individual has something valuable to contribute.</li>
+                <li>Every profession has the potential to serve humanity.</li>
+                <li>Every skill can become an instrument of empowerment.</li>
+                <li>Every act of kindness can create a positive impact.</li>
+                <li>Every community has the potential to grow through collective participation.</li>
+                <li>Social change becomes sustainable when people take ownership of it.</li>
+            </ul>
+            <p data-edit="namaste.s9.p1">We do not measure contribution merely by its monetary value. We value time, commitment, knowledge, compassion, and willingness to serve.</p>
+            <div class="highlight"><p data-edit="namaste.s9.highlight">Because the greatest contribution is not always what you give, but the difference you create.</p></div>
+        </div>
+
+        <!-- 10. IMPACT -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">10</span>
+                <h2 class="sec-title" data-edit="namaste.s10.title">Our Expected Impact</h2>
+            </div>
+            <p data-edit="namaste.s10.p1">Through Namaste Club, Naw-Ruz Foundation aspires to develop a strong network of socially responsible individuals who actively participate in community development. Our collective efforts aim to:</p>
+            <ol class="list-num" data-edit="namaste.s10.list">
+                <li>Build stronger and more connected communities.</li>
+                <li>Make professional knowledge and services accessible to those who need them.</li>
+                <li>Promote inclusive participation across age groups and professions.</li>
+                <li>Encourage volunteering and a culture of giving.</li>
+                <li>Create opportunities for learning, mentorship, and empowerment.</li>
+                <li>Promote active citizenship and social responsibility.</li>
+                <li>Develop sustainable community-led initiatives.</li>
+                <li>Inspire more people to dedicate their time and abilities to society.</li>
+            </ol>
+            <div class="highlight"><p data-edit="namaste.s10.hl">One member can make a difference. A community of members can transform society.</p></div>
+        </div>
+
+        <!-- 11. JOIN -->
+        <div class="card reveal">
+            <div class="card-head">
+                <span class="num">11</span>
+                <h2 class="sec-title" data-edit="namaste.s11.title">Join the Movement!</h2>
+            </div>
+            <p class="hl" data-edit="namaste.s11.hl">Your One Day Can Change Someone's Life!</p>
+            <p data-edit="namaste.s11.p1">You may not be able to solve every problem in society, but you can certainly contribute towards solving a few.</p>
+            <p data-edit="namaste.s11.p2">You may not have unlimited resources, but you have something equally valuable – your time, knowledge, skills, and willingness.</p>
+            <p data-edit="namaste.s11.p3">Namaste Club invites you to take a small yet meaningful step towards building a better society.</p>
+            <div class="highlight"><p data-edit="namaste.s11.highlight">Become a member. Find your purpose. Share your strengths. Serve your community.</p></div>
+            <p class="hl" style="text-align:center;font-size:1rem;color:var(--accent);margin-top:20px" data-edit="namaste.s11.cta">LET'S MAKE SERVICE A HABIT, NOT JUST AN OCCASION!</p>
+        </div>
+
+        <!-- CONNECT -->
+        <div class="card connect-card reveal" id="connect">
+            <div class="card-head">
+                <span class="num"><i class="fas fa-handshake"></i></span>
+                <h2 class="sec-title" data-edit="namaste.connect.title">Connect With Us</h2>
+            </div>
+            <p data-edit="namaste.connect.intro">Interested in becoming a member or collaborating with Namaste Club? Fill in the form below.</p>
+
+            <div class="qr" id="qrBox">
+                <div>
+                    <i class="fas fa-qrcode"></i>
+                    <span data-edit="namaste.qr.text">Scan the QR Code to Become a Member</span>
+                </div>
+            </div>
+
+            <form id="namasteForm" class="join-form">
+                <div class="jrow">
+                    <div class="jfield">
+                        <label>Full Name <span>*</span></label>
+                        <input type="text" id="nmName" placeholder="Your full name" required>
+                    </div>
+                    <div class="jfield">
+                        <label>Email <span>*</span></label>
+                        <input type="email" id="nmEmail" placeholder="your@email.com" required>
+                    </div>
+                </div>
+                <div class="jrow">
+                    <div class="jfield">
+                        <label>Phone <span>*</span></label>
+                        <input type="tel" id="nmPhone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="jfield">
+                        <label>City</label>
+                        <input type="text" id="nmCity" placeholder="Your city">
+                    </div>
+                </div>
+                <div class="jrow">
+                    <div class="jfield">
+                        <label>Profession / Background</label>
+                        <select id="nmProfession">
+                            <option value="">Select</option>
+                            <option>Doctor / Healthcare</option>
+                            <option>Teacher / Academician</option>
+                            <option>Lawyer / Legal</option>
+                            <option>Chartered Accountant / Finance</option>
+                            <option>Entrepreneur / Business</option>
+                            <option>Engineer / Architect / Consultant</option>
+                            <option>Artist / Writer / Cultural</option>
+                            <option>Student</option>
+                            <option>Homemaker / Retired</option>
+                            <option>Social Worker / Volunteer</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="jfield">
+                        <label>Availability</label>
+                        <select id="nmAvailability">
+                            <option value="">Select</option>
+                            <option>One day every month</option>
+                            <option>Occasionally</option>
+                            <option>Only for special events</option>
+                            <option>Not sure yet</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="jfield">
+                    <label>Areas you would like to contribute to</label>
+                    <div class="checks">
+                        <label><input type="checkbox" value="Health & Wellness"> Health &amp; Wellness</label>
+                        <label><input type="checkbox" value="Education & Career"> Education &amp; Career</label>
+                        <label><input type="checkbox" value="Professional & Legal"> Professional &amp; Legal</label>
+                        <label><input type="checkbox" value="Community Welfare"> Community Welfare</label>
+                        <label><input type="checkbox" value="Arts & Culture"> Arts &amp; Culture</label>
+                        <label><input type="checkbox" value="Networking"> Networking</label>
+                    </div>
+                </div>
+                <div class="jfield">
+                    <label>Message (optional)</label>
+                    <textarea id="nmMessage" rows="3" placeholder="Tell us how you would like to serve"></textarea>
+                </div>
+
+                <button type="submit" class="btn" id="nmBtn"><i class="fas fa-qrcode"></i> Become a Member <i class="fas fa-arrow-right"></i></button>
+                <p id="nmStatus" class="nm-status"></p>
+            </form>
+
+            <div id="nmSuccess" class="nm-success hidden">
+                <div class="nm-check"><i class="fas fa-check"></i></div>
+                <h3>Thank you for joining!</h3>
+                <p>We'll connect to you soon.</p>
+            </div>
+        </div>
+
+        <!-- FINAL THOUGHT -->
+        <div class="final reveal">
+            <h2 data-edit="namaste.final.title">NAMASTE CLUB</h2>
+            <p data-edit="namaste.final.tagline">One Day. One Community. Countless Possibilities.</p>
+            <p class="quote" data-edit="namaste.final.quote">"A better society is not created by a handful of extraordinary people. It is created when ordinary people come together and do extraordinary things for one another."</p>
+            <p class="signoff" data-edit="namaste.final.signoff">NAMASTE – I HONOUR THE HUMANITY IN YOU!</p>
+        </div>
+    </div>
+</section>
+
+<!-- "Become a Member" popup (appears when the page opens) -->
+<div class="join-pop" id="joinPop" role="dialog" aria-label="Become a member">
+    <button type="button" class="pop-close" id="joinPopClose" aria-label="Close">&times;</button>
+    <h4>Join Namaste Club</h4>
+    <p>Give One Day. Make a Difference. Become a member in a minute.</p>
+    <button type="button" class="btn" id="joinPopBtn">
+        Become a Member
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </button>
+</div>
+
+<!-- Floating "Become a Member" button (stays after the popup is closed) -->
+<button type="button" class="join-fab" id="joinFab">
+    Become a Member
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+</button>
+
+<div id="footer-placeholder"></div>
+
+<script src="nav.js"></script>
+<script src="footer.js"></script>
+<script>
+    const SITE_API = 'http://localhost:8080/api';
+    const SERVER = 'http://localhost:8080';
+    const NAMASTE_API = 'http://localhost:8080/api/namaste';
+    const REFRESH_MS = 10000;
+
+    function esc(text) {
+        return String(text ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    // Replace the built-in text with whatever the admin has saved.
+    // Empty values keep the original text written in this file.
+    async function applyNamasteContent() {
+        try {
+            const res = await fetch(SITE_API + '/content');
+            if (!res.ok) return;
+            const c = await res.json();
+
+            document.querySelectorAll('[data-edit]').forEach(el => {
+                const v = c[el.dataset.edit];
+                if (!v || !v.trim()) return;
+                if (el.tagName === 'UL' || el.tagName === 'OL') {
+                    el.innerHTML = v.split('\n').map(s => s.trim()).filter(Boolean)
+                        .map(s => `<li>${esc(s)}</li>`).join('');
+                } else {
+                    el.textContent = v;
+                }
+            });
+
+            const qr = c['namaste.qr.file'];
+            if (qr) {
+                const box = document.getElementById('qrBox');
+                box.style.border = 'none';
+                box.innerHTML = `<img src="${SERVER}/uploads/${encodeURIComponent(qr)}" alt="Membership QR code" style="width:100%;height:100%;object-fit:contain;border-radius:12px">`;
+            }
+        } catch (err) {
+            console.warn('Namaste page text not updated:', err.message);
+        }
+    }
+
+    window.addEventListener('load', () => {
+        setTimeout(() => document.getElementById('loader').classList.add('hidden'), 300);
+    });
+
+    const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .1 });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    applyNamasteContent();
+    setInterval(applyNamasteContent, REFRESH_MS);
+
+    /* ─── "Become a Member" popup + floating button ─── */
+    const joinPop = document.getElementById('joinPop');
+    const joinFab = document.getElementById('joinFab');
+    const connectBox = document.getElementById('connect');
+    let popReady = false;        // popup is allowed to appear (after a short delay)
+    let popDismissed = false;    // visitor closed the popup
+    let formInView = false;      // the Connect form is on screen
+    let joined = false;          // visitor already became a member
+
+    function refreshJoinUI() {
+        const hide = formInView || joined;
+        joinPop.classList.toggle('show', popReady && !popDismissed && !hide);
+        joinFab.classList.toggle('show', popDismissed && !hide);
+    }
+
+    function goToForm() {
+        connectBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+            const first = document.getElementById('nmName');
+            if (first && !joined) first.focus({ preventScroll: true });
+        }, 700);
+    }
+
+    document.getElementById('joinPopBtn').addEventListener('click', goToForm);
+    joinFab.addEventListener('click', goToForm);
+    document.getElementById('joinPopClose').addEventListener('click', () => {
+        popDismissed = true;
+        refreshJoinUI();
+    });
+
+    // Hide the popup/button while the form itself is visible
+    new IntersectionObserver(entries => {
+        formInView = entries[0].isIntersecting;
+        refreshJoinUI();
+    }, { threshold: .15 }).observe(connectBox);
+
+    // Show the popup shortly after the page opens
+    setTimeout(() => { popReady = true; refreshJoinUI(); }, 1500);
+
+    // Connect With Us form: saves the member to the database
+    document.getElementById('namasteForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('nmBtn');
+        const status = document.getElementById('nmStatus');
+
+        const interests = [...document.querySelectorAll('#namasteForm .checks input:checked')]
+            .map(c => c.value).join(', ');
+
+        const data = {
+            fullName: document.getElementById('nmName').value.trim(),
+            email: document.getElementById('nmEmail').value.trim(),
+            phone: document.getElementById('nmPhone').value.trim(),
+            city: document.getElementById('nmCity').value.trim(),
+            profession: document.getElementById('nmProfession').value,
+            availability: document.getElementById('nmAvailability').value,
+            interests,
+            message: document.getElementById('nmMessage').value.trim()
+        };
+
+        btn.disabled = true;
+        status.style.color = '#64748b';
+        status.textContent = 'Sending...';
+
+        try {
+            const res = await fetch(NAMASTE_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            if (!res.ok) throw new Error('Request failed: ' + res.status);
+
+            document.getElementById('namasteForm').classList.add('hidden');
+            document.getElementById('nmSuccess').classList.remove('hidden');
+            joined = true;
+            refreshJoinUI();
+        } catch (err) {
+            console.error(err);
+            status.style.color = '#dc2626';
+            status.textContent = 'Sorry, something went wrong. Please make sure the server is running and try again.';
+            btn.disabled = false;
+        }
+    });
+</script>
+
+</body>
+</html>
